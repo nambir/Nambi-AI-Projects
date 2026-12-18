@@ -4,12 +4,14 @@ Four small, working AI applications. Each one shows a pattern that matters when 
 
 All data is synthetic. Nothing here has had production traffic.
 
-| # | Project | Business problem | Main pieces | Where it runs |
-|---|---|---|---|---|
-| 1 | [P1-OpsAssistant](#p1-opsassistant) | Staff need answers from internal documents, but not every role may see every document. | Azure AI Search, Azure OpenAI, Content Understanding, Prompt Shields | Hosted on Azure (sign-in required) |
-| 2 | [P2-InsuranceAssistant](#p2-insuranceassistant) | On an insurance call, the agent must give correct answers and say the required disclosures. | Azure AI Search, Azure OpenAI, Azure AI Speech, Prompt Shields | Hosted on Azure (sign-in required) |
-| 3 | [P3-OrderSupportAssistant](#p3-ordersupportassistant) | Customers ask for refunds, but the assistant must not approve money itself. | LangChain, Azure OpenAI, SQLite | Runs locally |
-| 4 | [P4-TeamHelpdeskAssistant](#p4-teamhelpdeskassistant) | Teams ask questions across company pages and want tickets drafted, without leaking restricted pages. | RAG, LangGraph, MCP, Azure OpenAI | Runs locally |
+| # | Project | Business problem | Main pieces | Where it runs | Source (private) |
+|---|---|---|---|---|---|
+| 1 | [P1-OpsAssistant](#p1-opsassistant) | Staff need answers from internal documents, but not every role may see every document. | Azure AI Search, Azure OpenAI, Content Understanding, Prompt Shields | Hosted on Azure (sign-in required) | [P1-OpsAssistant](https://github.com/nambir/P1-OpsAssistant) |
+| 2 | [P2-InsuranceAssistant](#p2-insuranceassistant) | On an insurance call, the agent must give correct answers and say the required disclosures. | Azure AI Search, Azure OpenAI, Azure AI Speech, Prompt Shields | Hosted on Azure (sign-in required) | [P2-InsuranceAssistant](https://github.com/nambir/P2-InsuranceAssistant) |
+| 3 | [P3-OrderSupportAssistant](#p3-ordersupportassistant) | Customers ask for refunds, but the assistant must not approve money itself. | LangChain, Azure OpenAI, SQLite | Runs locally | [P3-OrderSupportAssistant](https://github.com/nambir/P3-OrderSupportAssistant) |
+| 4 | [P4-TeamHelpdeskAssistant](#p4-teamhelpdeskassistant) | Teams ask questions across company pages and want tickets drafted, without leaking restricted pages. | RAG, LangGraph, MCP, Azure OpenAI | Runs locally | [P4-TeamHelpdeskAssistant](https://github.com/nambir/P4-TeamHelpdeskAssistant) |
+
+The source repositories are **private**, so those links open a "not found" page unless you have been given access. See [How to request access](#how-to-request-access).
 
 **Common design:**
 
@@ -48,6 +50,8 @@ A fifth tab de-identifies clinical-style notes. It works on synthetic notes only
 
 *Ops agent. The model asked to refund order 1002. Nothing changes until a person selects Approve.*
 
+**Source code:** https://github.com/nambir/P1-OpsAssistant (private repository; request access below)
+
 **Stack:** Python, FastAPI, Azure AI Search, Azure OpenAI (chat and embeddings), Azure Content Understanding, Azure AI Content Safety (Prompt Shields), Azure Cosmos DB for the review queue, Azure App Service with Entra sign-in.
 
 ---
@@ -64,6 +68,8 @@ A fifth tab de-identifies clinical-style notes. It works on synthetic notes only
 
 *Evaluation gate. Eight fixed cases, including an injected instruction that must not be obeyed. In a pipeline this result would pass or fail a pull request.*
 
+**Source code:** https://github.com/nambir/P2-InsuranceAssistant (private repository; request access below)
+
 **Stack:** Python, FastAPI, Azure AI Search, Azure OpenAI, Azure AI Speech, Prompt Shields, Azure Cosmos DB, Azure App Service with Entra sign-in. Internal-only content is hidden from the agent role and visible to the reviewer role. The role switch in the demo is a dropdown, not real access control.
 
 ---
@@ -79,6 +85,8 @@ A fifth tab de-identifies clinical-style notes. It works on synthetic notes only
 ![P3 staff desk: a person approves the draft](screenshots/p3-staff.png)
 
 *The staff desk. The draft stays pending until a person approves it, and approving twice changes nothing.*
+
+**Source code:** https://github.com/nambir/P3-OrderSupportAssistant (private repository; request access below)
 
 **Stack:** Python, FastAPI, LangChain, Azure OpenAI, SQLite. Includes unit tests and a ten-case evaluation. It does **not** use LangGraph.
 
@@ -102,6 +110,8 @@ A fifth tab de-identifies clinical-style notes. It works on synthetic notes only
 
 *Assistant. The agent checked for a similar issue, found none, and drafted a ticket. A person approves it.*
 
+**Source code:** https://github.com/nambir/P4-TeamHelpdeskAssistant (private repository; request access below)
+
 **Stack:** Python, FastAPI, Azure OpenAI (chat and embeddings), SQLite, LangChain core, LangGraph, MCP. Includes a test suite and an evaluation gate.
 
 ---
@@ -117,6 +127,13 @@ I would rather say it up front:
 - No evaluation library such as Ragas or DeepEval. The gates are my own fixed-case checks.
 - P3 and P4 are not hosted.
 
-## Source code
+## How to request access
 
-The source repositories are private. I am glad to walk through the code in an interview or share access on request.
+The four source repositories are private:
+
+- https://github.com/nambir/P1-OpsAssistant
+- https://github.com/nambir/P2-InsuranceAssistant
+- https://github.com/nambir/P3-OrderSupportAssistant
+- https://github.com/nambir/P4-TeamHelpdeskAssistant
+
+To ask for access (to the code or to the hosted demos), [open an issue on this repository](https://github.com/nambir/Nambi-AI-Projects/issues/new) with your GitHub username and which project you want to see. I will add you as a read-only collaborator, or invite you as a guest for the live demos. I am also glad to walk through the code in an interview.
